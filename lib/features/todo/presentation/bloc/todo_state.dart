@@ -1,37 +1,26 @@
-import 'package:equatable/equatable.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:todo_app/features/todo/domain/entities/todo_entity.dart';
 
-abstract class TodoState extends Equatable {
-  const TodoState();
+part 'todo_state.freezed.dart';
 
-  @override
-  List<Object?> get props => [];
+@freezed
+sealed class TodoState with _$TodoState {
+  const TodoState._();
+
+  const factory TodoState.initial() = TodoInitial;
+  const factory TodoState.loading() = TodoLoading;
+  const factory TodoState.loaded({
+    required List<TodoEntity> allTodos,
+    required List<TodoEntity> todos,
+    required List<TodoEntity> completedTodos,
+    required List<TodoEntity> pendingTodos,
+    required DateTime selectedDate,
+  }) = TodoLoaded;
+  const factory TodoState.error({required String message}) = TodoError;
 }
 
-class TodoInitial extends TodoState {
-  const TodoInitial();
-}
-
-class TodoLoading extends TodoState {
-  const TodoLoading();
-}
-
-class TodoLoaded extends TodoState {
-  final List<TodoEntity> allTodos;
-  final List<TodoEntity> todos; // Filtered by selected date
-  final List<TodoEntity> completedTodos;
-  final List<TodoEntity> pendingTodos;
-  final DateTime selectedDate;
-
-  const TodoLoaded({
-    required this.allTodos,
-    required this.todos,
-    required this.completedTodos,
-    required this.pendingTodos,
-    required this.selectedDate,
-  });
-
-  factory TodoLoaded.fromTodos(List<TodoEntity> allTodos, {DateTime? selectedDate}) {
+extension TodoLoadedExtension on TodoLoaded {
+  static TodoLoaded fromTodos(List<TodoEntity> allTodos, {DateTime? selectedDate}) {
     final date = selectedDate ?? DateTime.now();
     final dateOnly = DateTime(date.year, date.month, date.day);
 
@@ -60,7 +49,7 @@ class TodoLoaded extends TodoState {
   }
 
   TodoLoaded copyWithDate(DateTime newDate) {
-    return TodoLoaded.fromTodos(allTodos, selectedDate: newDate);
+    return TodoLoadedExtension.fromTodos(allTodos, selectedDate: newDate);
   }
 
   int get totalCount => todos.length;
@@ -82,16 +71,4 @@ class TodoLoaded extends TodoState {
     final sortedDates = dates.toList()..sort((a, b) => b.compareTo(a));
     return sortedDates;
   }
-
-  @override
-  List<Object?> get props => [allTodos, todos, completedTodos, pendingTodos, selectedDate];
-}
-
-class TodoError extends TodoState {
-  final String message;
-
-  const TodoError({required this.message});
-
-  @override
-  List<Object?> get props => [message];
 }

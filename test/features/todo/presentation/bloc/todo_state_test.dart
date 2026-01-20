@@ -42,16 +42,18 @@ void main() {
     }
 
     group('TodoInitial', () {
-      test('props is empty', () {
-        const state = TodoInitial();
-        expect(state.props, isEmpty);
+      test('two instances are equal', () {
+        const state1 = TodoInitial();
+        const state2 = TodoInitial();
+        expect(state1, equals(state2));
       });
     });
 
     group('TodoLoading', () {
-      test('props is empty', () {
-        const state = TodoLoading();
-        expect(state.props, isEmpty);
+      test('two instances are equal', () {
+        const state1 = TodoLoading();
+        const state2 = TodoLoading();
+        expect(state1, equals(state2));
       });
     });
 
@@ -61,9 +63,10 @@ void main() {
         expect(state.message, 'Error occurred');
       });
 
-      test('props contains message', () {
-        const state = TodoError(message: 'Error');
-        expect(state.props, ['Error']);
+      test('two states with same message are equal', () {
+        const state1 = TodoError(message: 'Error');
+        const state2 = TodoError(message: 'Error');
+        expect(state1, equals(state2));
       });
     });
 
@@ -71,7 +74,7 @@ void main() {
       group('fromTodos factory', () {
         test('filters todos by selected date (dueDate)', () {
           final todos = createTestTodos();
-          final state = TodoLoaded.fromTodos(todos, selectedDate: today);
+          final state = TodoLoadedExtension.fromTodos(todos, selectedDate: today);
 
           // Should include todos with dueDate = today
           expect(state.todos.length, 2);
@@ -81,7 +84,7 @@ void main() {
 
         test('separates completed and pending todos', () {
           final todos = createTestTodos();
-          final state = TodoLoaded.fromTodos(todos, selectedDate: today);
+          final state = TodoLoadedExtension.fromTodos(todos, selectedDate: today);
 
           expect(state.completedTodos.length, 1);
           expect(state.pendingTodos.length, 1);
@@ -91,7 +94,7 @@ void main() {
 
         test('uses today as default selected date', () {
           final todos = createTestTodos();
-          final state = TodoLoaded.fromTodos(todos);
+          final state = TodoLoadedExtension.fromTodos(todos);
 
           expect(state.selectedDate.year, DateTime.now().year);
           expect(state.selectedDate.month, DateTime.now().month);
@@ -100,7 +103,7 @@ void main() {
 
         test('stores all todos in allTodos', () {
           final todos = createTestTodos();
-          final state = TodoLoaded.fromTodos(todos, selectedDate: today);
+          final state = TodoLoadedExtension.fromTodos(todos, selectedDate: today);
 
           expect(state.allTodos.length, 4);
         });
@@ -109,21 +112,21 @@ void main() {
       group('counts', () {
         test('totalCount returns filtered todos count', () {
           final todos = createTestTodos();
-          final state = TodoLoaded.fromTodos(todos, selectedDate: today);
+          final state = TodoLoadedExtension.fromTodos(todos, selectedDate: today);
 
           expect(state.totalCount, 2);
         });
 
         test('completedCount returns completed todos count', () {
           final todos = createTestTodos();
-          final state = TodoLoaded.fromTodos(todos, selectedDate: today);
+          final state = TodoLoadedExtension.fromTodos(todos, selectedDate: today);
 
           expect(state.completedCount, 1);
         });
 
         test('pendingCount returns pending todos count', () {
           final todos = createTestTodos();
-          final state = TodoLoaded.fromTodos(todos, selectedDate: today);
+          final state = TodoLoadedExtension.fromTodos(todos, selectedDate: today);
 
           expect(state.pendingCount, 1);
         });
@@ -132,14 +135,14 @@ void main() {
       group('availableDates', () {
         test('returns unique dates from todos', () {
           final todos = createTestTodos();
-          final state = TodoLoaded.fromTodos(todos, selectedDate: today);
+          final state = TodoLoadedExtension.fromTodos(todos, selectedDate: today);
 
           expect(state.availableDates.length, 3); // today, yesterday, tomorrow
         });
 
         test('sorts dates in descending order', () {
           final todos = createTestTodos();
-          final state = TodoLoaded.fromTodos(todos, selectedDate: today);
+          final state = TodoLoadedExtension.fromTodos(todos, selectedDate: today);
 
           expect(state.availableDates.first, tomorrow);
           expect(state.availableDates.last, yesterday);
@@ -147,7 +150,7 @@ void main() {
 
         test('includes future due dates', () {
           final todos = createTestTodos();
-          final state = TodoLoaded.fromTodos(todos, selectedDate: today);
+          final state = TodoLoadedExtension.fromTodos(todos, selectedDate: today);
 
           expect(state.availableDates, contains(tomorrow));
         });
@@ -156,7 +159,7 @@ void main() {
       group('copyWithDate', () {
         test('creates new state with different selected date', () {
           final todos = createTestTodos();
-          final state = TodoLoaded.fromTodos(todos, selectedDate: today);
+          final state = TodoLoadedExtension.fromTodos(todos, selectedDate: today);
           final newState = state.copyWithDate(yesterday);
 
           expect(newState.selectedDate, yesterday);
@@ -166,7 +169,7 @@ void main() {
 
         test('preserves allTodos', () {
           final todos = createTestTodos();
-          final state = TodoLoaded.fromTodos(todos, selectedDate: today);
+          final state = TodoLoadedExtension.fromTodos(todos, selectedDate: today);
           final newState = state.copyWithDate(yesterday);
 
           expect(newState.allTodos.length, 4);
@@ -176,16 +179,16 @@ void main() {
       group('equality', () {
         test('two states with same data are equal', () {
           final todos = createTestTodos();
-          final state1 = TodoLoaded.fromTodos(todos, selectedDate: today);
-          final state2 = TodoLoaded.fromTodos(todos, selectedDate: today);
+          final state1 = TodoLoadedExtension.fromTodos(todos, selectedDate: today);
+          final state2 = TodoLoadedExtension.fromTodos(todos, selectedDate: today);
 
           expect(state1, equals(state2));
         });
 
         test('two states with different dates are not equal', () {
           final todos = createTestTodos();
-          final state1 = TodoLoaded.fromTodos(todos, selectedDate: today);
-          final state2 = TodoLoaded.fromTodos(todos, selectedDate: yesterday);
+          final state1 = TodoLoadedExtension.fromTodos(todos, selectedDate: today);
+          final state2 = TodoLoadedExtension.fromTodos(todos, selectedDate: yesterday);
 
           expect(state1, isNot(equals(state2)));
         });

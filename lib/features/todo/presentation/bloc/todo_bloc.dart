@@ -42,7 +42,7 @@ class TodoBloc extends Bloc<TodoEvent, TodoState> {
 
     result.fold(
       (failure) => emit(TodoError(message: failure.message)),
-      (todos) => emit(TodoLoaded.fromTodos(todos)),
+      (todos) => emit(TodoLoadedExtension.fromTodos(todos)),
     );
   }
 
@@ -53,7 +53,7 @@ class TodoBloc extends Bloc<TodoEvent, TodoState> {
     final currentState = state;
     if (currentState is! TodoLoaded) return;
 
-    emit(currentState.copyWithDate(event.date));
+    emit(TodoLoadedExtension.fromTodos(currentState.allTodos, selectedDate: event.date));
   }
 
   Future<void> _onAdded(
@@ -78,7 +78,7 @@ class TodoBloc extends Bloc<TodoEvent, TodoState> {
       (failure) => emit(TodoError(message: failure.message)),
       (todo) {
         final updatedTodos = [todo, ...currentState.allTodos];
-        emit(TodoLoaded.fromTodos(updatedTodos, selectedDate: currentState.selectedDate));
+        emit(TodoLoadedExtension.fromTodos(updatedTodos, selectedDate: currentState.selectedDate));
       },
     );
   }
@@ -98,7 +98,7 @@ class TodoBloc extends Bloc<TodoEvent, TodoState> {
         final updatedTodos = currentState.allTodos.map((t) {
           return t.id == todo.id ? todo : t;
         }).toList();
-        emit(TodoLoaded.fromTodos(updatedTodos, selectedDate: currentState.selectedDate));
+        emit(TodoLoadedExtension.fromTodos(updatedTodos, selectedDate: currentState.selectedDate));
       },
     );
   }
@@ -117,7 +117,7 @@ class TodoBloc extends Bloc<TodoEvent, TodoState> {
       (_) {
         final updatedTodos =
             currentState.allTodos.where((t) => t.id != event.id).toList();
-        emit(TodoLoaded.fromTodos(updatedTodos, selectedDate: currentState.selectedDate));
+        emit(TodoLoadedExtension.fromTodos(updatedTodos, selectedDate: currentState.selectedDate));
       },
     );
   }
@@ -141,7 +141,7 @@ class TodoBloc extends Bloc<TodoEvent, TodoState> {
           }
           return t;
         }).toList();
-        emit(TodoLoaded.fromTodos(updatedTodos, selectedDate: currentState.selectedDate));
+        emit(TodoLoadedExtension.fromTodos(updatedTodos, selectedDate: currentState.selectedDate));
       },
     );
   }

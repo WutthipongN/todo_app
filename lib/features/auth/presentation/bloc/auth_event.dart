@@ -1,24 +1,11 @@
-import 'package:equatable/equatable.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-abstract class AuthEvent extends Equatable {
-  const AuthEvent();
+part 'auth_event.freezed.dart';
 
-  @override
-  List<Object?> get props => [];
-}
-
-class AuthCheckRequested extends AuthEvent {
-  const AuthCheckRequested();
-}
-
-class AuthGoogleSignInRequested extends AuthEvent {
-  const AuthGoogleSignInRequested();
-}
-
-class AuthAppleSignInRequested extends AuthEvent {
-  const AuthAppleSignInRequested();
-}
-
-class AuthSignOutRequested extends AuthEvent {
-  const AuthSignOutRequested();
+@freezed
+sealed class AuthEvent with _$AuthEvent {
+  const factory AuthEvent.checkRequested() = AuthCheckRequested;
+  const factory AuthEvent.googleSignInRequested() = AuthGoogleSignInRequested;
+  const factory AuthEvent.appleSignInRequested() = AuthAppleSignInRequested;
+  const factory AuthEvent.signOutRequested() = AuthSignOutRequested;
 }

@@ -1,18 +1,13 @@
-import 'package:equatable/equatable.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-class UserEntity extends Equatable {
-  final String id;
-  final String email;
-  final String? displayName;
-  final String? photoUrl;
+part 'user_entity.freezed.dart';
 
-  const UserEntity({
-    required this.id,
-    required this.email,
-    this.displayName,
-    this.photoUrl,
-  });
-
-  @override
-  List<Object?> get props => [id, email, displayName, photoUrl];
+@freezed
+class UserEntity with _$UserEntity {
+  const factory UserEntity({
+    required String id,
+    required String email,
+    String? displayName,
+    String? photoUrl,
+  }) = _UserEntity;
 }

@@ -14,7 +14,7 @@ class TodoRepositoryImpl implements TodoRepository {
   Future<Either<Failure, List<TodoEntity>>> getTodos() async {
     try {
       final todos = await localDataSource.getTodos();
-      return Right(todos);
+      return Right(todos.map((t) => t.toEntity()).toList());
     } catch (e) {
       return Left(CacheFailure(e.toString()));
     }
@@ -25,7 +25,7 @@ class TodoRepositoryImpl implements TodoRepository {
     try {
       final todoModel = TodoModel.fromEntity(todo);
       final result = await localDataSource.addTodo(todoModel);
-      return Right(result);
+      return Right(result.toEntity());
     } catch (e) {
       return Left(CacheFailure(e.toString()));
     }
@@ -36,7 +36,7 @@ class TodoRepositoryImpl implements TodoRepository {
     try {
       final todoModel = TodoModel.fromEntity(todo);
       final result = await localDataSource.updateTodo(todoModel);
-      return Right(result);
+      return Right(result.toEntity());
     } catch (e) {
       return Left(CacheFailure(e.toString()));
     }

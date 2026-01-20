@@ -11,11 +11,6 @@ void main() {
     );
 
     group('AuthInitial', () {
-      test('props is empty', () {
-        const state = AuthInitial();
-        expect(state.props, isEmpty);
-      });
-
       test('two instances are equal', () {
         const state1 = AuthInitial();
         const state2 = AuthInitial();
@@ -24,11 +19,6 @@ void main() {
     });
 
     group('AuthLoading', () {
-      test('props is empty', () {
-        const state = AuthLoading();
-        expect(state.props, isEmpty);
-      });
-
       test('two instances are equal', () {
         const state1 = AuthLoading();
         const state2 = AuthLoading();
@@ -40,11 +30,6 @@ void main() {
       test('contains user', () {
         const state = AuthAuthenticated(testUser);
         expect(state.user, testUser);
-      });
-
-      test('props contains user', () {
-        const state = AuthAuthenticated(testUser);
-        expect(state.props, [testUser]);
       });
 
       test('two states with same user are equal', () {
@@ -64,11 +49,6 @@ void main() {
     });
 
     group('AuthUnauthenticated', () {
-      test('props is empty', () {
-        const state = AuthUnauthenticated();
-        expect(state.props, isEmpty);
-      });
-
       test('two instances are equal', () {
         const state1 = AuthUnauthenticated();
         const state2 = AuthUnauthenticated();
@@ -80,11 +60,6 @@ void main() {
       test('contains error message', () {
         const state = AuthError('Authentication failed');
         expect(state.message, 'Authentication failed');
-      });
-
-      test('props contains message', () {
-        const state = AuthError('Error message');
-        expect(state.props, ['Error message']);
       });
 
       test('two states with same message are equal', () {

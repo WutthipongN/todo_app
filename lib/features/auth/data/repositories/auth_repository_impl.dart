@@ -14,7 +14,7 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<Either<Failure, UserEntity>> signInWithGoogle() async {
     try {
       final user = await remoteDataSource.signInWithGoogle();
-      return Right(user);
+      return Right(user.toEntity());
     } on AuthException catch (e) {
       return Left(GoogleSignInFailure(e.message));
     } catch (e) {
@@ -26,7 +26,7 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<Either<Failure, UserEntity>> signInWithApple() async {
     try {
       final user = await remoteDataSource.signInWithApple();
-      return Right(user);
+      return Right(user.toEntity());
     } on AuthException catch (e) {
       return Left(AppleSignInFailure(e.message));
     } catch (e) {
@@ -50,7 +50,7 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<Either<Failure, UserEntity?>> getCurrentUser() async {
     try {
       final user = await remoteDataSource.getCurrentUser();
-      return Right(user);
+      return Right(user?.toEntity());
     } on AuthException catch (e) {
       return Left(AuthFailure(e.message));
     } catch (e) {
@@ -59,5 +59,6 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Stream<UserEntity?> get authStateChanges => remoteDataSource.authStateChanges;
+  Stream<UserEntity?> get authStateChanges =>
+      remoteDataSource.authStateChanges.map((user) => user?.toEntity());
 }

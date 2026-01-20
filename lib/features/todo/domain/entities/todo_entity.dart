@@ -1,54 +1,18 @@
-import 'package:equatable/equatable.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'todo_entity.freezed.dart';
 
 enum TodoPriority { low, medium, high }
 
-class TodoEntity extends Equatable {
-  final String id;
-  final String title;
-  final String? description;
-  final bool isCompleted;
-  final TodoPriority priority;
-  final DateTime createdAt;
-  final DateTime? dueDate;
-
-  const TodoEntity({
-    required this.id,
-    required this.title,
-    this.description,
-    this.isCompleted = false,
-    this.priority = TodoPriority.medium,
-    required this.createdAt,
-    this.dueDate,
-  });
-
-  TodoEntity copyWith({
-    String? id,
-    String? title,
+@freezed
+class TodoEntity with _$TodoEntity {
+  const factory TodoEntity({
+    required String id,
+    required String title,
     String? description,
-    bool? isCompleted,
-    TodoPriority? priority,
-    DateTime? createdAt,
+    @Default(false) bool isCompleted,
+    @Default(TodoPriority.medium) TodoPriority priority,
+    required DateTime createdAt,
     DateTime? dueDate,
-  }) {
-    return TodoEntity(
-      id: id ?? this.id,
-      title: title ?? this.title,
-      description: description ?? this.description,
-      isCompleted: isCompleted ?? this.isCompleted,
-      priority: priority ?? this.priority,
-      createdAt: createdAt ?? this.createdAt,
-      dueDate: dueDate ?? this.dueDate,
-    );
-  }
-
-  @override
-  List<Object?> get props => [
-        id,
-        title,
-        description,
-        isCompleted,
-        priority,
-        createdAt,
-        dueDate,
-      ];
+  }) = _TodoEntity;
 }

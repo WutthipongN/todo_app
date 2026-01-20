@@ -72,8 +72,8 @@ void main() {
       });
     });
 
-    group('props', () {
-      test('props contains all fields', () {
+    group('copyWith', () {
+      test('copyWith creates new instance with updated fields', () {
         const user = UserEntity(
           id: 'user-123',
           email: 'test@example.com',
@@ -81,21 +81,24 @@ void main() {
           photoUrl: 'https://example.com/photo.jpg',
         );
 
-        expect(user.props, [
-          'user-123',
-          'test@example.com',
-          'Test User',
-          'https://example.com/photo.jpg',
-        ]);
+        final updatedUser = user.copyWith(displayName: 'Updated User');
+
+        expect(updatedUser.id, 'user-123');
+        expect(updatedUser.email, 'test@example.com');
+        expect(updatedUser.displayName, 'Updated User');
+        expect(updatedUser.photoUrl, 'https://example.com/photo.jpg');
       });
 
-      test('props handles null values', () {
+      test('copyWith preserves null values when not specified', () {
         const user = UserEntity(
           id: 'user-123',
           email: 'test@example.com',
         );
 
-        expect(user.props, ['user-123', 'test@example.com', null, null]);
+        final updatedUser = user.copyWith(displayName: 'New Name');
+
+        expect(updatedUser.displayName, 'New Name');
+        expect(updatedUser.photoUrl, isNull);
       });
     });
   });

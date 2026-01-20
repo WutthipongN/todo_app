@@ -117,7 +117,8 @@ void main() {
     });
 
     group('TodoDateChanged', () {
-      final newDate = DateTime(2026, 1, 20);
+      // Use tomorrow's date to ensure a state change occurs
+      final newDate = DateTime.now().add(const Duration(days: 1));
 
       blocTest<TodoBloc, TodoState>(
         'emits TodoLoaded with new selected date',
@@ -126,7 +127,7 @@ void main() {
               .thenAnswer((_) async => Right(testTodos));
           return bloc;
         },
-        seed: () => TodoLoaded.fromTodos(testTodos),
+        seed: () => TodoLoadedExtension.fromTodos(testTodos),
         act: (bloc) => bloc.add(TodoDateChanged(date: newDate)),
         expect: () => [
           isA<TodoLoaded>().having(
@@ -153,7 +154,7 @@ void main() {
               .thenAnswer((_) async => const Right(null));
           return bloc;
         },
-        seed: () => TodoLoaded.fromTodos(testTodos),
+        seed: () => TodoLoadedExtension.fromTodos(testTodos),
         act: (bloc) => bloc.add(const TodoDeleted(id: '1')),
         expect: () => [
           isA<TodoLoaded>().having(
@@ -176,7 +177,7 @@ void main() {
           );
           return bloc;
         },
-        seed: () => TodoLoaded.fromTodos(testTodos),
+        seed: () => TodoLoadedExtension.fromTodos(testTodos),
         act: (bloc) => bloc.add(const TodoDeleted(id: '1')),
         expect: () => [
           const TodoError(message: 'Delete failed'),
@@ -192,7 +193,7 @@ void main() {
               .thenAnswer((_) async => const Right(null));
           return bloc;
         },
-        seed: () => TodoLoaded.fromTodos(testTodos),
+        seed: () => TodoLoadedExtension.fromTodos(testTodos),
         act: (bloc) => bloc.add(const TodoStatusToggled(id: '1')),
         expect: () => [
           isA<TodoLoaded>().having(
